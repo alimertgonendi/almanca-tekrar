@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17594a">
+<meta name="apple-mobile-web-app-title" content="Almanca Tekrar">
+<title>Almanca Tekrar A1–A2</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2317594a'/><text x='50' y='68' font-size='48' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'>De</text></svg>">
+<style>
+:root{--ink:#16241f;--soft:#51625b;--brand:#17594a;--bg:#eef3f1;--line:#c6d3cd;--ok:#16703f;--okbg:#dff3e6;--no:#a3261f;--nobg:#fbe5e2;--sun:#f2b632}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.2;margin:8px 0}
+h1.task{font-size:22px}
+h2{font-size:22px;line-height:1.3;margin:28px 0 10px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:6px 0 12px}
+.soft{color:var(--soft)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:56px;border-radius:14px;border:2px solid var(--line);background:#fff;padding:12px 16px;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1:focus{outline:none}
+button:disabled{cursor:default}
+.main{width:100%;background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;margin-top:14px}
+.main:disabled{background:#5f736b;border-color:#5f736b}
+.back{border:0;background:none;padding:8px 0;color:var(--brand);font-weight:600}
+.unit{display:flex;width:100%;gap:14px;align-items:center;text-align:left;margin-bottom:10px}
+.unit b{display:block}
+.unit .num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700}
+.unit.done .num{background:var(--ok);color:#fff}
+.unit:disabled{color:var(--soft)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 16px}
+.bar i{display:block;height:100%;background:var(--brand)}
+.card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card [lang=de]{font-weight:600}
+.card p:last-child{margin-bottom:0}
+.prompt{font-size:24px;line-height:1.35}
+.word{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+.word:last-child{border:0}
+.say{min-width:56px;flex:none;padding:8px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;font-size:21px}
+.right,.opts .right,.tiles .right{background:var(--okbg);border-color:var(--ok);color:var(--ink)}
+.wrong,.opts .wrong,.tiles .wrong{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:68px;padding:6px 0}
+.tiles button{font-size:21px;min-height:52px;padding:8px 14px}
+#built{border-bottom:3px solid var(--brand);margin-bottom:14px}
+.fb{border:2px solid;border-radius:14px;padding:14px;margin-top:16px}
+.cert{background:#fff;border:6px double var(--brand);border-radius:8px;padding:28px 18px;text-align:center;margin:16px 0}
+.cert .name{font-size:30px;font-weight:700;line-height:1.2;overflow-wrap:anywhere;border-bottom:2px solid var(--sun);padding-bottom:8px;margin:14px 0}
+.cert small{color:var(--soft);font-size:15px}
+input{width:100%;min-height:56px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:#fff}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script id="data">
+// notes: [başlık, HTML]; words: [Türkçe, Almanca]; sents: [Türkçe, Almanca, başka doğru sıra...];
+// gaps: [cümle, Türkçe, seçenekler (ilki doğru), neden]
+const de = s => `<span lang="de">${s}</span>`;
+const UNITS = [
+{level:'A1', title:'Tanışma ve aile', sub:'sein, haben, sorular, mein / meine',
+notes:[
+['Fiil kişiye göre değişir', `<p>${de('kommen')}: ${de('ich komme, du kommst, er/sie kommt, wir kommen, ihr kommt, sie/Sie kommen')}</p><p>${de('sein')}: ${de('ich bin, du bist, er/sie ist, wir sind, ihr seid, sie/Sie sind')}</p><p>${de('haben')}: ${de('ich habe, du hast, er/sie hat, wir haben, ihr habt, sie/Sie haben')}</p>`],
+['Soru cümlesi', `<p>Soru kelimesi varsa fiil ikinci sıradadır: ${de('Wo wohnst du?')}</p><p>Soru kelimesi yoksa fiil başa gelir: ${de('Wohnst du in Köln?')}</p><p>${de('wo')} = nerede, ${de('woher')} = nereden, ${de('wohin')} = nereye</p>`],
+['Benim: mein / meine', `<p>${de('der')} ve ${de('das')} için ${de('mein')}: ${de('mein Vater, mein Kind')}</p><p>${de('die')} ve çoğul için ${de('meine')}: ${de('meine Mutter, meine Kinder')}</p>`]],
+words:[['aile','die Familie'],['anne','die Mutter'],['baba','der Vater'],['kız kardeş','die Schwester'],['erkek kardeş','der Bruder'],['çocuk','das Kind'],['anne baba','die Eltern'],['isim','der Name'],['meslek','der Beruf'],['ülke','das Land'],['dil (konuşulan)','die Sprache'],['oturmak (bir yerde yaşamak)','wohnen'],['konuşmak','sprechen'],['çalışmak','arbeiten'],['adı … olmak','heißen'],['evli','verheiratet']],
+sents:[['Adım Ayşe ve Türkiye’den geliyorum.','Ich heiße Ayşe und komme aus der Türkei'],['Nerede oturuyorsun?','Wo wohnst du'],['Kocam Köln’de çalışıyor.','Mein Mann arbeitet in Köln'],['İki çocuğum var.','Ich habe zwei Kinder'],['Kız kardeşim Türkçe ve Almanca konuşuyor.','Meine Schwester spricht Türkisch und Deutsch','Meine Schwester spricht Deutsch und Türkisch'],['Evli misiniz?','Sind Sie verheiratet']],
+gaps:[['Ich ___ Lehrerin.','Ben öğretmenim.',['bin','ist','bist'],'sein: ich bin'],['___ kommen Sie? – Aus der Türkei.','Nereden geliyorsunuz? – Türkiye’den.',['Woher','Wo','Wohin'],'Woher = nereden'],['Er ___ Deutsch.','O Almanca konuşuyor.',['spricht','spreche','sprechen'],'sprechen: er spricht (e → i)'],['Das ist ___ Mutter.','Bu benim annem.',['meine','mein','meinen'],'die Mutter → meine Mutter'],['Wir ___ ein Haus.','Bir evimiz var.',['haben','hat','habt'],'haben: wir haben'],['Wie alt ___ dein Sohn?','Oğlun kaç yaşında?',['ist','hat','sind'],'Yaş söylerken sein kullanılır: Er ist zehn Jahre alt.']]},
+
+{level:'A1', title:'Günlük hayat ve saat', sub:'fiilin yeri, ayrılan fiiller, können / müssen',
+notes:[
+['Fiil ikinci sırada', `<p>${de('Ich arbeite am Montag.')}</p><p>${de('Am Montag arbeite ich.')}</p><p>Cümle zamanla başlarsa özne fiilden sonra gelir.</p>`],
+['Ayrılan fiiller', `<p>${de('aufstehen')} → ${de('Ich stehe um sieben Uhr auf.')}</p><p>${de('einkaufen')} → ${de('Wir kaufen heute ein.')}</p><p>Fiilin ilk parçası cümlenin sonuna gider.</p>`],
+['können, müssen, möchten', `<p>Yardımcı fiil çekilir, asıl fiil sonda mastar kalır.</p><p>${de('Ich kann kochen.')} (Yemek yapabilirim.)</p><p>${de('Ich muss arbeiten.')} (Çalışmam gerekiyor.)</p><p>${de('Ich möchte schlafen.')} (Uyumak istiyorum.)</p>`],
+['um, am, im', `<p>Saat: ${de('um 8 Uhr')}. Gün: ${de('am Montag, am Abend')}. Ay: ${de('im Mai')}</p><p>Dikkat: ${de('halb acht')} = 7:30</p>`]],
+words:[['sabah','der Morgen'],['akşam','der Abend'],['gün','der Tag'],['hafta','die Woche'],['ay (takvimde)','der Monat'],['yıl','das Jahr'],['saat (duvardaki)','die Uhr'],['iş','die Arbeit'],['hafta sonu','das Wochenende'],['kahvaltı','das Frühstück'],['kalkmak','aufstehen'],['alışveriş yapmak','einkaufen'],['televizyon izlemek','fernsehen'],['başlamak','anfangen'],['yemek pişirmek','kochen'],['uyumak','schlafen']],
+sents:[['Saat yedide kalkıyorum.','Ich stehe um sieben Uhr auf'],['Bugün yemek yapmam gerekiyor.','Ich muss heute kochen'],['Pazartesi günü çalışmıyorum.','Am Montag arbeite ich nicht'],['Almanca öğrenmek istiyorum.','Ich möchte Deutsch lernen'],['Hafta sonu alışveriş yapıyoruz.','Am Wochenende kaufen wir ein'],['Yarın gelebilir misin?','Kannst du morgen kommen']],
+gaps:[['Der Kurs beginnt ___ 9 Uhr.','Kurs saat 9’da başlıyor.',['um','am','im'],'Saatle um kullanılır.'],['___ Sonntag habe ich frei.','Pazar günü boşum.',['Am','Um','Im'],'Günle am kullanılır.'],['Sie sieht am Abend ___.','O akşam televizyon izliyor.',['fern','auf','ein'],'fernsehen → sie sieht fern'],['Es ist halb ___. (7:30)','Saat yedi buçuk.',['acht','sieben','neun'],'halb acht = sekize yarım saat var = 7:30'],['Wir ___ heute lernen.','Bugün ders çalışmamız gerekiyor.',['müssen','muss','müsst'],'müssen: wir müssen'],['Morgen ___ ich früh auf.','Yarın erken kalkıyorum.',['stehe','aufstehe','stehen'],'aufstehen ayrılır: ich stehe … auf']]},
+
+{level:'A1', title:'Alışveriş, yemek ve ev', sub:'den / einen, kein / nicht, es gibt',
+notes:[
+['Akkusativ: sadece der değişir', `<p>${de('der → den')}, ${de('ein → einen')}, ${de('kein → keinen')}, ${de('mein → meinen')}</p><p>${de('die')} ve ${de('das')} aynı kalır.</p><p>${de('Ich kaufe einen Apfel, eine Lampe und ein Brot.')}</p><p>${de('haben, kaufen, brauchen, nehmen, möchten')} ve ${de('für')} ile kullanılır.</p>`],
+['kein mi, nicht mi?', `<p>Artikelsiz veya ${de('ein')} alan isim: ${de('kein')} → ${de('Ich habe kein Auto.')}</p><p>Fiil ve sıfat: ${de('nicht')} → ${de('Das ist nicht teuer.')}</p>`],
+['Var: es gibt', `<p>${de('es gibt')} + Akkusativ: ${de('Es gibt einen Park.')} (Bir park var.)</p>`]],
+words:[['ekmek','das Brot'],['süt','die Milch'],['su','das Wasser'],['elma','der Apfel'],['et','das Fleisch'],['yumurta','das Ei'],['masa','der Tisch'],['sandalye','der Stuhl'],['mutfak','die Küche'],['yatak odası','das Schlafzimmer'],['daire (ev)','die Wohnung'],['pencere','das Fenster'],['satın almak','kaufen'],['ihtiyacı olmak','brauchen'],['ucuz','billig'],['pahalı','teuer']],
+sents:[['Bir elma satın almak istiyorum.','Ich möchte einen Apfel kaufen'],['Bu ne kadar?','Wie viel kostet das'],['Arabam yok.','Ich habe kein Auto'],['Mutfak küçük ama güzel.','Die Küche ist klein, aber schön'],['Bir masaya ihtiyacımız var.','Wir brauchen einen Tisch'],['Burada bir süpermarket var mı?','Gibt es hier einen Supermarkt']],
+gaps:[['Ich nehme ___ Kaffee.','Kahveyi alıyorum.',['den','der','dem'],'der Kaffee → Akkusativ: den Kaffee'],['Sie kauft ___ Lampe.','O bir lamba alıyor.',['eine','einen','ein'],'die Lampe → eine Lampe'],['Wir haben ___ Milch.','Sütümüz yok.',['keine','kein','nicht'],'die Milch → keine Milch'],['Das Zimmer ist ___ groß.','Oda büyük değil.',['nicht','kein','keine'],'Sıfatla nicht kullanılır.'],['Das Geschenk ist für ___ Vater.','Hediye babam için.',['meinen','mein','meinem'],'für + Akkusativ: meinen Vater'],['Es gibt hier ___ Park.','Burada bir park var.',['einen','ein','einem'],'es gibt + Akkusativ: einen Park']]},
+
+{level:'A1', title:'Boş zaman ve hobiler', sub:'gern / mögen, çoğul, er liest / er fährt',
+notes:[
+['Kökü değişen fiiller', `<p>Sadece ${de('du')} ve ${de('er/sie')} değişir.</p><p>${de('lesen: du liest, er liest')}</p><p>${de('essen: du isst, er isst')}</p><p>${de('fahren: du fährst, er fährt')}</p>`],
+['Sevmek: gern ve mögen', `<p>Fiille ${de('gern')}: ${de('Ich lese gern.')} (Okumayı severim.)</p><p>İsimle ${de('mögen')}: ${de('Ich mag Tee.')} (Çay severim.)</p><p>${de('ich mag, du magst, er mag, wir mögen')}</p>`],
+['Çoğul', `<p>Çoğulda artikel hep ${de('die')}: ${de('der Freund → die Freunde')}, ${de('das Buch → die Bücher')}, ${de('die Lampe → die Lampen')}, ${de('das Auto → die Autos')}</p>`]],
+words:[['kitap','das Buch'],['gazete','die Zeitung'],['müzik','die Musik'],['film','der Film'],['bahçe','der Garten'],['bisiklet','das Fahrrad'],['öğle yemeği','das Mittagessen'],['çorba','die Suppe'],['sebze','das Gemüse'],['meyve','das Obst'],['kek, pasta','der Kuchen'],['okumak','lesen'],['yemek (fiil)','essen'],['içmek','trinken'],['yüzmek','schwimmen'],['sık sık','oft']],
+sents:[['Çay içmeyi severim.','Ich trinke gern Tee'],['Kocam gazeteyi okuyor.','Mein Mann liest die Zeitung'],['Bisiklete binmeyi sever misin?','Fährst du gern Fahrrad'],['Hafta sonu bahçede çalışıyoruz.','Am Wochenende arbeiten wir im Garten'],['Çorba sevmem.','Ich mag keine Suppe'],['Sık sık müzik dinlerim.','Ich höre oft Musik']],
+gaps:[['Er ___ ein Buch.','O bir kitap okuyor.',['liest','lese','lesen'],'lesen: er liest (e → ie)'],['Ich ___ Kaffee.','Kahve severim.',['mag','magst','mögen'],'mögen: ich mag'],['Meine Tochter ___ gern Gemüse.','Kızım sebze yemeyi sever.',['isst','esst','essen'],'essen: sie isst (e → i)'],['Ich schwimme ___.','Yüzmeyi severim.',['gern','mag','möchte'],'Fiille gern kullanılır.'],['Ich habe zwei ___.','İki kitabım var.',['Bücher','Buch','Buchs'],'das Buch → die Bücher'],['___ du mit dem Auto?','Arabayla mı gidiyorsun?',['Fährst','Fahrst','Fahre'],'fahren: du fährst (a → ä)']]},
+
+{level:'A2', title:'Geçmiş: dün ne yaptım?', sub:'Perfekt, war ve hatte',
+notes:[
+['Perfekt: geçmiş zaman', `<p>${de('haben')} veya ${de('sein')} çekilir, fiilin geçmiş hâli sona gelir.</p><p>${de('Ich habe Brot gekauft.')}</p><p>${de('Ich bin nach Hause gegangen.')}</p><p>Bir yerden bir yere gitmede ve durum değişiminde ${de('sein')}: ${de('gehen, fahren, fliegen, kommen, aufstehen')}. Ayrıca ${de('bleiben')}.</p>`],
+['Fiilin geçmiş hâli', `<p>Düzenli: ${de('gemacht, gekauft')}</p><p>Düzensiz: ${de('gegessen, gesehen, getrunken')}</p><p>Ayrılan: ${de('eingekauft, aufgestanden')}</p><p>${de('ge-')} almayanlar (${de('be-, ver-, -ieren')}): ${de('besucht, verkauft, telefoniert')}</p>`],
+['war ve hatte', `<p>${de('ich war')} = …idim: ${de('Ich war krank.')}</p><p>${de('ich hatte')} = vardı: ${de('Ich hatte Zeit.')}</p>`]],
+words:[['tatil (izin)','der Urlaub'],['yolculuk','die Reise'],['tren','der Zug'],['uçak','das Flugzeug'],['bavul','der Koffer'],['bilet (tren, otobüs)','die Fahrkarte'],['deniz','das Meer'],['otel','das Hotel'],['hava (durumu)','das Wetter'],['misafir','der Gast'],['doğum günü','der Geburtstag'],['dün','gestern'],['geçen hafta','letzte Woche'],['ziyaret etmek','besuchen'],['kalmak','bleiben'],['uçmak','fliegen']],
+sents:[['Dün İzmir’e uçtuk.','Wir sind gestern nach Izmir geflogen'],['Geçen hafta annemi ziyaret ettim.','Ich habe letzte Woche meine Mutter besucht','Ich habe meine Mutter letzte Woche besucht'],['Ne yedin?','Was hast du gegessen'],['Hava çok güzeldi.','Das Wetter war sehr schön'],['Evde kaldık.','Wir sind zu Hause geblieben'],['Vaktim yoktu.','Ich hatte keine Zeit']],
+gaps:[['Ich ___ nach Hause gegangen.','Eve gittim.',['bin','habe','hatte'],'gehen hareket fiilidir → sein'],['Er ___ Kaffee getrunken.','O kahve içti.',['hat','ist','war'],'trinken → haben'],['Gestern habe ich Brot ___.','Dün ekmek aldım.',['gekauft','kaufen','gekaufen'],'kaufen → gekauft'],['Wir haben unsere Freunde ___.','Arkadaşlarımızı ziyaret ettik.',['besucht','gebesucht','besuchen'],'be- ile başlayan fiil ge- almaz.'],['Früher ___ ich Angst.','Eskiden korkardım.',['hatte','war','bin'],'Angst haben → ich hatte Angst'],['Sie ist um sechs Uhr ___.','O saat altıda kalktı.',['aufgestanden','geaufstanden','aufgesteht'],'aufstehen → aufgestanden (ge ortaya gelir)']]},
+
+{level:'A2', title:'Şehir, yol ve sağlık', sub:'Dativ, wo / wohin, mir / mich',
+notes:[
+['Dativ', `<p>${de('der, das → dem')}; ${de('die → der')}; çoğul ${de('die → den')}</p><p>${de('aus, bei, mit, nach, seit, von, zu')} her zaman Dativ alır: ${de('mit dem Bus, zur Arbeit, vom Arzt')}</p>`],
+['Wo? Dativ. Wohin? Akkusativ.', `<p>${de('in, an, auf, unter, neben, vor, hinter, über, zwischen')} ile:</p><p>Nerede: ${de('Ich bin in der Küche.')}</p><p>Nereye: ${de('Ich gehe in die Küche.')}</p>`],
+['mir ve mich', `<p>${de('helfen, gefallen, gehören')} + Dativ: ${de('Hilf mir! Das gefällt mir.')}</p><p>Dönüşlü fiil: ${de('Ich fühle mich gut. Ich ruhe mich aus.')}</p>`],
+['Emir ve rica', `<p>Siz: ${de('Gehen Sie geradeaus!')} Sen: ${de('Geh! Nimm! Komm!')}</p>`]],
+words:[['doktor','der Arzt'],['hastane','das Krankenhaus'],['eczane','die Apotheke'],['ilaç','das Medikament'],['baş (vücut)','der Kopf'],['ateş (hastalık)','das Fieber'],['randevu','der Termin'],['sokak, cadde','die Straße'],['durak','die Haltestelle'],['köprü','die Brücke'],['tren garı','der Bahnhof'],['sol tarafta, sola','links'],['sağ tarafta, sağa','rechts'],['düz, dosdoğru','geradeaus'],['yardım etmek','helfen'],['hasta','krank']],
+sents:[['Başım ağrıyor.','Mein Kopf tut weh'],['Bir randevuya ihtiyacım var.','Ich brauche einen Termin'],['Otobüsle işe gidiyorum.','Ich fahre mit dem Bus zur Arbeit'],['Düz gidin ve sonra sola dönün.','Gehen Sie geradeaus und dann links'],['Bana yardım edebilir misiniz?','Können Sie mir helfen'],['Kendimi iyi hissetmiyorum.','Ich fühle mich nicht gut']],
+gaps:[['Ich komme gerade ___ Arzt.','Şimdi doktordan geliyorum.',['vom','aus','zur'],'von + dem = vom Arzt'],['Wir fahren mit ___ Zug.','Trenle gidiyoruz.',['dem','den','der'],'mit + Dativ: der Zug → dem Zug'],['Ich wohne seit zwei Jahren ___ Deutschland.','İki yıldır Almanya’da oturuyorum.',['in','nach','aus'],'Nerede? → in Deutschland'],['Das Buch liegt auf ___ Tisch.','Kitap masanın üstünde duruyor.',['dem','den','der'],'Nerede? → Dativ: auf dem Tisch'],['Ich gehe in ___ Apotheke.','Eczaneye gidiyorum.',['die','der','dem'],'Nereye? → Akkusativ: in die Apotheke'],['Das Kleid gefällt ___.','Elbise hoşuma gidiyor.',['mir','mich','ich'],'gefallen + Dativ: mir']]},
+
+{level:'A2', title:'Cümle bağlama ve kıyaslama', sub:'weil, dass, wenn; besser als; kibar rica',
+notes:[
+['weil, dass, wenn', `<p>Bu kelimelerden sonra fiil sona gider.</p><p>${de('Ich lerne, weil ich hier lebe.')} (çünkü)</p><p>${de('Ich denke, dass er kommt.')} (-diğini, -eceğini)</p><p>${de('Wenn ich Zeit habe, komme ich.')} (-se, -ince)</p>`],
+['Kıyaslama', `<p>${de('schnell – schneller als – am schnellsten')}</p><p>${de('gut – besser – am besten')}; ${de('gern – lieber – am liebsten')}; ${de('viel – mehr – am meisten')}</p>`],
+['Kibar konuşma', `<p>${de('Könnten Sie mir helfen?')} (Yardım edebilir misiniz?)</p><p>${de('Ich hätte gern einen Kaffee.')} (Bir kahve rica ediyorum.)</p><p>${de('Ich würde gern kommen.')} (Gelmek isterdim.)</p>`],
+['Sıfat eki', `<p>${de('ein neuer Tisch, eine neue Lampe, ein neues Kleid')}</p><p>Akkusativ: ${de('einen neuen Tisch')}; diğerleri aynı kalır.</p>`]],
+words:[['erkek arkadaş, dost','der Freund'],['komşu','der Nachbar'],['elbise','das Kleid'],['ceket','die Jacke'],['ayakkabı','der Schuh'],['mektup','der Brief'],['davet','die Einladung'],['sınav','die Prüfung'],['ders (sınıfta)','der Unterricht'],['fikir','die Idee'],['ummak','hoffen'],['dilemek','wünschen'],['davet etmek','einladen'],['daha iyi','besser'],['mutlu','glücklich'],['yorgun','müde']],
+sents:[['Almanca öğreniyorum, çünkü burada yaşıyorum.','Ich lerne Deutsch, weil ich hier lebe'],['Onun yarın geleceğini düşünüyorum. (o: erkek)','Ich denke, dass er morgen kommt'],['Vaktim olursa seni ziyaret ederim.','Wenn ich Zeit habe, besuche ich dich'],['Tren otobüsten daha hızlıdır.','Der Zug ist schneller als der Bus'],['Bir kahve rica ediyorum.','Ich hätte gern einen Kaffee'],['Bana lütfen yardım edebilir misiniz?','Könnten Sie mir bitte helfen']],
+gaps:[['Ich bleibe zu Hause, ___ ich krank bin.','Evde kalıyorum, çünkü hastayım.',['weil','dass','aber'],'çünkü = weil, fiil sonda'],['Ich weiß, ___ du viel arbeitest.','Çok çalıştığını biliyorum.',['dass','weil','aber'],'-diğini = dass'],['Wir bleiben hier, weil ___.','Burada kalıyoruz, çünkü yağmur yağıyor.',['es regnet','regnet es','es regnen'],'weil → fiil en sonda: weil es regnet'],['Heute ist es ___ als gestern.','Bugün dünden daha sıcak.',['wärmer','warm','am wärmsten'],'als ile -er: wärmer als'],['Ich mag Kaffee, aber ich trinke ___ Tee.','Kahve severim ama çay içmeyi tercih ederim.',['lieber','besser','gerner'],'gern → lieber'],['Ich habe ein ___ Kleid gekauft.','Yeni bir elbise aldım.',['neues','neue','neuen'],'das Kleid → ein neues Kleid'],['Ich ___ gern ein Kilo Äpfel.','Bir kilo elma rica ediyorum.',['hätte','wäre','würde'],'Kibar istek: Ich hätte gern …']]},
+
+{level:'A2', title:'İş ve resmî işler', sub:'deshalb / trotzdem, musste / konnte, seit / vor',
+notes:[
+['deshalb ve trotzdem', `<p>Fiil hemen arkasından gelir.</p><p>${de('Ich bin krank, deshalb bleibe ich zu Hause.')} (bu yüzden)</p><p>${de('Es regnet, trotzdem gehe ich spazieren.')} (buna rağmen)</p>`],
+['Geçmişte: konnte, musste, wollte', `<p>${de('können → ich konnte')} (yapabiliyordum)</p><p>${de('müssen → ich musste')} (yapmam gerekti)</p><p>${de('wollen → ich wollte')} (istedim)</p><p>${de('du konntest, er konnte, wir konnten')}. Geçmişte noktalar düşer: ${de('ü → u, ö → o')}</p>`],
+['seit, vor, bis', `<p>${de('seit zwei Jahren')} = iki yıldır (hâlâ sürüyor)</p><p>${de('vor zwei Jahren')} = iki yıl önce</p><p>${de('bis Freitag')} = cumaya kadar</p>`]],
+words:[['form','das Formular'],['imza','die Unterschrift'],['resmî daire','das Amt'],['fatura','die Rechnung'],['para','das Geld'],['banka hesabı','das Konto'],['sözleşme','der Vertrag'],['iş arkadaşı (kadın)','die Kollegin'],['patron, şef','der Chef'],['şirket','die Firma'],['kimlik','der Ausweis'],['form doldurmak','ausfüllen'],['imzalamak','unterschreiben'],['ödemek','bezahlen'],['beklemek','warten'],['boş, serbest','frei']],
+sents:[['Hastayım, bu yüzden evde kalıyorum.','Ich bin krank, deshalb bleibe ich zu Hause'],['Yağmur yağıyor, buna rağmen yürüyüşe çıkıyoruz.','Es regnet, trotzdem gehen wir spazieren'],['Dün çalışmam gerekti.','Ich musste gestern arbeiten'],['Dün gelemedim.','Ich konnte gestern nicht kommen'],['Lütfen formu doldurun.','Füllen Sie bitte das Formular aus','Füllen Sie das Formular bitte aus'],['İki yıldır burada çalışıyorum.','Ich arbeite seit zwei Jahren hier','Ich arbeite hier seit zwei Jahren']],
+gaps:[['Ich war müde, ___ bin ich früh ins Bett gegangen.','Yorgundum, bu yüzden erken yattım.',['deshalb','trotzdem','weil'],'bu yüzden = deshalb, sonra hemen fiil'],['Er ist krank, ___ arbeitet er.','O hasta, buna rağmen çalışıyor.',['trotzdem','deshalb','dass'],'buna rağmen = trotzdem'],['Gestern ___ ich lange arbeiten.','Dün uzun süre çalışmam gerekti.',['musste','muss','müsste'],'müssen, geçmiş: ich musste'],['Als Kind ___ ich nicht schwimmen.','Çocukken yüzemiyordum.',['konnte','könnte','kann'],'können, geçmiş: ich konnte'],['Ich bin ___ drei Jahren nach Deutschland gekommen.','Almanya’ya üç yıl önce geldim.',['vor','seit','bis'],'önce = vor + Dativ'],['Können Sie bitte hier ___?','Lütfen burayı imzalar mısınız?',['unterschreiben','unterschreibt','unterschrieben'],'können ile asıl fiil sonda mastar kalır.']]},
+
+{level:'A2', title:'Duygular ve sohbet', sub:'sich freuen, warten auf, dolaylı soru',
+notes:[
+['Dönüşlü fiiller', `<p>${de('ich freue mich, du freust dich, er/sie freut sich, wir freuen uns, ihr freut euch, sie/Sie freuen sich')}</p>`],
+['Edatlı fiiller', `<p>${de('warten auf')} = beklemek</p><p>${de('sich freuen auf')} = sevinçle beklemek</p><p>${de('denken an')} = düşünmek</p><p>${de('sich interessieren für')} = ilgilenmek</p><p>Bu dördünden sonra Akkusativ gelir: ${de('Ich warte auf den Bus.')}</p>`],
+['Dolaylı soru', `<p>Fiil sona gider: ${de('Wissen Sie, wo der Bahnhof ist?')}</p><p>Soru kelimesi yoksa ${de('ob')}: ${de('Ich weiß nicht, ob er kommt.')}</p>`]],
+words:[['duygu','das Gefühl'],['korku','die Angst'],['sevinç','die Freude'],['soru','die Frage'],['cevap','die Antwort'],['sorun','das Problem'],['haber, mesaj','die Nachricht'],['torun (erkek)','der Enkel'],['düğün','die Hochzeit'],['hediye','das Geschenk'],['kutlama','die Feier'],['sevinmek','sich freuen'],['unutmak','vergessen'],['gülmek','lachen'],['üzgün','traurig'],['öfkeli','wütend']],
+sents:[['Hafta sonunu sevinçle bekliyorum.','Ich freue mich auf das Wochenende'],['Otobüsü bekliyoruz.','Wir warten auf den Bus'],['Müzikle ilgileniyor musun?','Interessierst du dich für Musik'],['Garın nerede olduğunu biliyor musunuz?','Wissen Sie, wo der Bahnhof ist'],['Gelip gelmeyeceğini bilmiyorum. (o: erkek)','Ich weiß nicht, ob er kommt'],['Sık sık annemi düşünüyorum.','Ich denke oft an meine Mutter']],
+gaps:[['Ich freue ___ auf die Feier.','Kutlamayı sevinçle bekliyorum.',['mich','mir','sich'],'sich freuen: ich freue mich'],['Wir warten ___ den Arzt.','Doktoru bekliyoruz.',['auf','für','an'],'warten auf'],['Sie interessiert sich ___ Kunst.','O sanatla ilgileniyor.',['für','auf','an'],'sich interessieren für'],['Weißt du, ___ er morgen kommt?','Yarın gelip gelmeyeceğini biliyor musun?',['ob','weil','wo'],'Soru kelimesi yoksa ob'],['Können Sie mir sagen, wann ___?','Trenin ne zaman geldiğini söyleyebilir misiniz?',['der Zug kommt','kommt der Zug','der Zug kommen'],'Dolaylı soruda fiil sona gider.'],['Warum ärgerst du ___?','Neden kızıyorsun?',['dich','dir','sich'],'sich ärgern: du ärgerst dich']]}
+];
+const PASS = 60;
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const isNoun = w => /^(der|die|das) /.test(w);
+function wordQ([tr, w], unit) {
+  if (isNoun(w) && Math.random() < .5) {
+    const [art, noun] = w.split(' ');
+    return {t:'mc', head:'Doğru artikel hangisi?', p:`___ ${noun}`, sub:tr, o:shuffle(['der','die','das']), a:art, say:w, pde:true};
+  }
+  const others = unit.words.map(x => x[1]).filter(x => x !== w && isNoun(x) === isNoun(w));
+  return {t:'mc', head:'Almancası hangisi?', p:tr, o:shuffle([w, ...shuffle(others).slice(0, 3)]), a:w, say:w};
+}
+const sentQ = ([tr, ...ok]) => ({t:'tile', head:'Kelimeleri sıraya diz', p:tr, o:shuffle(ok[0].split(' ')), ok, say:ok[0] + (tr.includes('?') ? '?' : '.')});
+const gapQ = ([q, tr, o, why]) => ({t:'mc', head:'Boşluğa ne gelir?', p:q, sub:tr, o:shuffle(o), a:o[0], why, say:q.replace('___', o[0]).replace(/ \(.*\)/, ''), pde:true});
+function unitQs(u) {
+  return [...shuffle(u.words).map(w => wordQ(w, u)), ...shuffle([...u.gaps.map(gapQ), ...u.sents.map(sentQ)])];
+}
+function examQs() {
+  return shuffle(UNITS.flatMap(u => [wordQ(shuffle(u.words)[0], u), gapQ(shuffle(u.gaps)[0]), sentQ(shuffle(u.sents)[0])]));
+}
+// İlk denemedeki doğrular puan verir; yanlışlar ders sonunda tekrar gelir, sınavda gelmez.
+function record(run, ok) {
+  const q = run.q.shift();
+  if (ok && !q.again) run.right++;
+  if (!ok && run.u !== 'exam') { q.again = true; run.q.push(q); }
+}
+</script>
+<script>
+const app = document.getElementById('app'), KEY = 'almanca-tekrar';
+let S = {done:{}, name:''};
+try { S = {...S, ...JSON.parse(localStorage.getItem(KEY))}; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const canSay = 'speechSynthesis' in window;
+function say(text) {
+  speechSynthesis.cancel();
+  const m = new SpeechSynthesisUtterance(text); m.lang = 'de-DE'; m.rate = .85;
+  speechSynthesis.speak(m);
+}
+const sayBtn = t => canSay ? `<button class="say" data-say="${t}" aria-label="Dinle: ${t}">🔊</button>` : '';
+function show(html) {
+  app.innerHTML = html; window.scrollTo(0, 0);
+  const h = app.querySelector('h1'); h.tabIndex = -1; h.focus({preventScroll:true});
+  app.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
+  app.querySelectorAll('[data-home]').forEach(b => b.onclick = home);
+}
+const on = (sel, fn) => { const el = app.querySelector(sel); if (el) el.onclick = fn; };
+
+function home() {
+  const n = Object.keys(S.done).length, all = n === UNITS.length, passed = S.exam >= PASS, stops = n + (passed ? 1 : 0), total = UNITS.length + 1;
+  const levelDone = l => UNITS.every((u, i) => u.level !== l || i in S.done);
+  const list = l => UNITS.map((u, i) => u.level !== l ? '' : `<button class="unit ${i in S.done ? 'done' : ''}" data-u="${i}"><span class="num">${i in S.done ? '✓' : i + 1}</span><span><b>${u.title}</b><span class="soft">${i in S.done ? `Tamamlandı, %${S.done[i]}` : u.sub}</span></span></button>`).join('');
+  show(`<h1>Almanca Tekrar A1–A2</h1>
+    <p class="soft">${UNITS.length} ders ve 1 bitirme sınavı. Günde bir iki durak: bir haftada biter.</p>
+    <p><b>${stops} / ${total} durak tamamlandı</b></p><div class="bar"><i style="width:${stops / total * 100}%"></i></div>
+    ${S.run ? `<button class="main" id="resume">Kaldığın yerden devam et (${S.run.u === 'exam' ? 'sınav' : UNITS[S.run.u].title})</button>` : ''}
+    <h2>A1 ${levelDone('A1') ? '– tamamlandı ✓' : ''}</h2>${list('A1')}
+    <h2>A2 ${levelDone('A2') ? '– tamamlandı ✓' : ''}</h2>${list('A2')}
+    <h2>Bitirme</h2>
+    <button class="unit ${passed ? 'done' : ''}" id="exam" ${all ? '' : 'disabled'}><span class="num">${passed ? '✓' : total}</span><span><b>Bitirme sınavı</b><span class="soft">${passed ? `Geçtin, %${S.exam}` : all ? `${UNITS.length * 3} soru, geçmek için %${PASS}` : 'Bütün dersler bitince açılır'}</span></span></button>
+    ${passed ? '<button class="main" id="cert">Belgemi göster</button>' : ''}`);
+  app.querySelectorAll('[data-u]').forEach(b => b.onclick = () => lesson(+b.dataset.u));
+  on('#resume', ask); on('#exam', () => start('exam', examQs())); on('#cert', cert);
+}
+
+function lesson(i) {
+  const u = UNITS[i];
+  show(`<button class="back" data-home>‹ Ana sayfa</button><h1>${i + 1}. ${u.title}</h1><p class="soft">Önce kısaca oku, sonra alıştırmaya geç.</p>
+    ${u.notes.map(([h, b]) => `<div class="card"><h3>${h}</h3>${b}</div>`).join('')}
+    <h2>Kelimeler</h2><div class="card">${u.words.map(([tr, w]) => `<div class="word"><span><span lang="de">${w}</span><br><span class="soft">${tr}</span></span>${sayBtn(w)}</div>`).join('')}</div>
+    <button class="main" id="go">Alıştırmaya başla</button>`);
+  on('#go', () => start(i, unitQs(u)));
+}
+
+function start(u, q) { S.run = {u, q, total:q.length, right:0}; save(); ask(); }
+
+function ask() {
+  const run = S.run;
+  if (!run.q.length) return finish();
+  const q = run.q[0], done = run.total - run.q.length;
+  show(`<button class="back" data-home>‹ Ara ver</button><h1 class="task">${q.head}</h1>
+    <div class="bar" role="progressbar" aria-label="İlerleme" aria-valuemin="0" aria-valuemax="${run.total}" aria-valuenow="${done}"><i style="width:${done / run.total * 100}%"></i></div>
+    ${q.again ? '<p class="soft">Bir kez daha deneyelim.</p>' : ''}
+    <div class="card"><div class="prompt" ${q.pde ? 'lang="de"' : ''}>${q.p}</div>${q.sub ? `<div class="soft">${q.sub}</div>` : ''}</div>
+    ${q.t === 'mc' ? `<div class="opts">${q.o.map(o => `<button lang="de" data-o="${o}">${o}</button>`).join('')}</div>`
+      : `<div class="tiles" id="built" role="group" aria-label="Cümlen"></div><div class="tiles" id="pool" role="group" aria-label="Kelimeler">${q.o.map(o => `<button lang="de">${o}</button>`).join('')}</div><button class="main" id="check" disabled>Kontrol et</button>`}
+    <div id="fb" aria-live="polite"></div>`);
+  if (q.t === 'mc') app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+    const ok = b.dataset.o === q.a;
+    app.querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (x.dataset.o === q.a) x.classList.add('right'); });
+    if (!ok) b.classList.add('wrong');
+    answer(q, ok);
+  });
+  else {
+    const built = app.querySelector('#built'), pool = app.querySelector('#pool'), check = app.querySelector('#check');
+    app.querySelectorAll('.tiles button').forEach(b => b.onclick = () => {
+      (b.parentNode === pool ? built : pool).append(b); check.disabled = pool.children.length > 0;
+    });
+    check.onclick = () => {
+      const ok = q.ok.includes([...built.children].map(b => b.textContent).join(' '));
+      built.querySelectorAll('button').forEach(b => { b.disabled = true; b.classList.add(ok ? 'right' : 'wrong'); });
+      pool.remove(); check.remove(); answer(q, ok);
+    };
+  }
+}
+
+function answer(q, ok) {
+  record(S.run, ok); save();
+  const fb = app.querySelector('#fb');
+  fb.innerHTML = `<div class="fb ${ok ? 'right' : 'wrong'}"><b>${ok ? 'Doğru!' : 'Doğrusu:'}</b>
+    ${q.why ? `<p>${q.why}</p>` : ''}<div class="word"><span lang="de">${q.say}</span>${sayBtn(q.say)}</div></div><button class="main" id="next">Devam</button>`;
+  on('[data-say]', () => say(q.say)); on('#next', ask);
+  const n = app.querySelector('#next'); n.focus({preventScroll:true}); n.scrollIntoView({block:'end'});
+}
+
+const homeBtn = '<button class="main" data-home>Ana sayfa</button>';
+function finish() {
+  const {u, right, total} = S.run, pct = Math.round(right / total * 100);
+  delete S.run;
+  if (u === 'exam') {
+    S.exam = Math.max(S.exam || 0, pct); save();
+    if (pct >= PASS) return cert();
+    show(`<h1>Bu sefer olmadı: %${pct}</h1><p>Geçmek için %${PASS} gerekiyor. Zorlandığın derslere tekrar bak, sonra sınavı yeniden dene.</p>${homeBtn}`);
+  } else {
+    S.done[u] = Math.max(S.done[u] || 0, pct); save();
+    const left = UNITS.length - Object.keys(S.done).length;
+    show(`<h1>Dersi bitirdin!</h1><p>${total} sorudan ${right} tanesini ilk denemede bildin (%${pct}).</p><p>${left ? `Geriye ${left} ders kaldı.` : 'Bütün dersler tamam. Bitirme sınavı açıldı!'}</p>${homeBtn}`);
+  }
+}
+
+function cert() {
+  S.date ||= new Date().toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric'}); save();
+  show(`<button class="back" data-home>‹ Ana sayfa</button><h1>Tebrikler, kursu bitirdin!</h1>
+    <label for="name">Belgede yazacak isim</label><input id="name" autocomplete="name" maxlength="60">
+    <div class="cert"><div>Tamamlama belgesi</div><div class="name" id="cname"></div><p><b>A1–A2 Almanca Tekrar Kursu’nu</b> başarıyla tamamladı.</p><p>Bitirme sınavı: %${S.exam}<br>${S.date}</p><small>Kişisel tekrar programıdır, resmî dil belgesi değildir.</small></div>
+    <p class="soft">Saklamak için ekran görüntüsü al.</p>`);
+  const i = app.querySelector('#name'), c = app.querySelector('#cname');
+  const put = () => { c.textContent = i.value.trim() || '…'; };
+  i.value = S.name; put();
+  i.oninput = () => { S.name = i.value; save(); put(); };
+}
+home();
+</script>
+</body>
+</html>
